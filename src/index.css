@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Cresta's own type: DM Sans, DM Mono (Google Fonts, loaded in index.html) */
+/* tokens read off cresta.com: ink #0B0B0B, white, purple #6B4BD6, blue #205AE3, and the soft lilac / blush light of their product films */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-paper: #ffffff;
+  --color-purple: #6b4bd6;
+  --color-purple-deep: #4f33b3;
+  --color-blue: #205ae3;
+  --color-mist: #efeafc;
+  --color-blush: #fbe9ef;
+  --color-line: #e7e4ee;
+  --color-mute: #5d5a66;
+  --color-risk: #d93a48;
+  --color-ok: #12875a;
+  --color-warn: #b7791f;
+  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+html { background: var(--color-paper); color-scheme: light; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; font-synthesis: none; }
+@layer base { h1, h2, h3 { text-wrap: balance; } }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+::selection { background: var(--color-purple); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 8px; }
+.aura { background:
+  radial-gradient(60% 55% at 85% 20%, rgba(107, 75, 214, .22), transparent 70%),
+  radial-gradient(45% 50% at 65% 75%, rgba(32, 90, 227, .14), transparent 70%),
+  radial-gradient(50% 45% at 20% 10%, rgba(242, 160, 190, .22), transparent 70%); }
+.glass { background: rgba(255, 255, 255, .78); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 30px 80px -30px rgba(79, 51, 179, .35), 0 0 0 1px rgba(107, 75, 214, .10); }
+.ink-grad { background: linear-gradient(100deg, var(--color-purple), var(--color-blue)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+.bubble-c { background: var(--color-paper); box-shadow: 0 0 0 1px var(--color-line); }
+.bubble-a { background: var(--color-mist); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes pulse { 50% { opacity: .25; } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes bar { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+.wave i { display: inline-block; width: 3px; border-radius: 2px; background: var(--color-purple); margin-right: 2px; height: 14px; transform-origin: bottom; animation: bar 1s ease-in-out infinite; }
+.cell { width: 30px; height: 30px; border-radius: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.cell-on { transform: scale(1.15); box-shadow: 0 0 0 2px var(--color-ink); }
+input[type="range"] { accent-color: var(--color-purple); height: 28px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
